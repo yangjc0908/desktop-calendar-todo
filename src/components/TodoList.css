@@ -1,0 +1,203 @@
+/* ── 待办卡片 ─────────────────────────────────────────── */
+.todo-card {
+  flex: 1;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;       /* 纵向滚动 */
+  overflow-x: hidden;     /* 禁止横向溢出 */
+  min-width: 0;           /* 允许 flex 收缩 */
+  min-height: 0;
+}
+
+/* ── 日期标题 ─────────────────────────────────────────── */
+.todo-date-heading {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--color-text);
+}
+
+/* ── 输入行 ───────────────────────────────────────────── */
+.todo-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-width: 0;           /* 允许 flex 收缩 */
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;           /* 防止撑开父容器 */
+  padding: 10px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  font-size: 14px;
+  background: var(--color-bg);
+}
+
+.todo-input:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+.todo-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.add-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.add-btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.add-btn:active {
+  transform: scale(0.95);
+}
+
+/* ── 空状态 ───────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 4px;
+}
+
+.empty-sub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ── 待办列表 ─────────────────────────────────────────── */
+.todo-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;           /* 防止列表撑开卡片 */
+}
+
+/* ── 分区标题 ─────────────────────────────────────────── */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: 20px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── 单条待办 ─────────────────────────────────────────── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  transition: background 0.15s;
+  min-width: 0;           /* 防止内容溢出 */
+}
+
+.todo-item:hover {
+  background: var(--color-bg);
+}
+
+.todo-item:hover .delete-btn {
+  opacity: 1;
+}
+
+/* ── 勾选圆圈 ─────────────────────────────────────────── */
+.check-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.check-circle:hover {
+  border-color: var(--color-success);
+}
+
+.check-circle.checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.check-icon {
+  width: 14px;
+  height: 14px;
+  color: #fff;
+}
+
+/* ── 待办文字 ─────────────────────────────────────────── */
+.todo-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: anywhere;   /* 超长单词/URL 强制换行 */
+  min-width: 0;              /* 允许文字区域收缩 */
+}
+
+.is-completed .todo-text {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* ── 删除按钮 ─────────────────────────────────────────── */
+.delete-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  background: #fde8e8;
+  color: var(--color-danger);
+}
+
+.delete-icon {
+  width: 16px;
+  height: 16px;
+}

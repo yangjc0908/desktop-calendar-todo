@@ -1,0 +1,71 @@
+/* ── 全局重置 ──────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #f0f2f5;
+  --color-surface: #ffffff;
+  --color-primary: #4a90d9;
+  --color-primary-hover: #357abd;
+  --color-text: #2c3e50;
+  --color-text-secondary: #95a5a6;
+  --color-text-muted: #bdc3c7;
+  --color-border: #e8ecf0;
+  --color-danger: #e74c3c;
+  --color-danger-hover: #c0392b;
+  --color-success: #27ae60;
+  --color-dot: #f39c12;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ── 加载状态 ─────────────────────────────────────────── */
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+}
+
+/* ── 主布局 ───────────────────────────────────────────── */
+.app-container {
+  display: flex;
+  height: 100%;
+  padding: 16px;
+  gap: 16px;
+  overflow: hidden;      /* 阻止子元素超出边界 */
+  min-width: 0;           /* 允许 flex 收缩 */
+}
