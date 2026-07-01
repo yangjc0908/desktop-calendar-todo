@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import type { TodoItem } from '../types'
 import './TodoList.css'
 
@@ -7,7 +7,9 @@ interface TodoListProps {
   todos: TodoItem[]
   onAdd: (date: string, text: string) => void
   onToggle: (date: string, id: string) => void
+  onEdit: (date: string, id: string, text: string) => void
   onDelete: (date: string, id: string) => void
+  editHint: boolean
 }
 
 /** 格式化日期显示 */
@@ -21,9 +23,12 @@ export default function TodoList({
   todos,
   onAdd,
   onToggle,
+  onEdit,
   onDelete,
+  editHint,
 }: TodoListProps) {
   const [input, setInput] = useState('')
+  const [editingId, setEditingId] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const pending = todos.filter((t) => !t.completed)
@@ -64,6 +69,13 @@ export default function TodoList({
         </button>
       </div>
 
+      {/* 编辑提示 */}
+      {editHint && (
+        <div className="edit-hint">
+          💡 点击待办右侧 <span className="edit-hint-icon">✎</span> 按钮即可编辑
+        </div>
+      )}
+
       {/* 空状态 */}
       {pending.length === 0 && completed.length === 0 && (
         <div className="empty-state">
@@ -81,8 +93,12 @@ export default function TodoList({
               key={todo.id}
               todo={todo}
               date={date}
+              editing={editingId === todo.id}
               onToggle={onToggle}
+              onEdit={onEdit}
               onDelete={onDelete}
+              onStartEdit={() => setEditingId(todo.id)}
+              onCancelEdit={() => setEditingId(null)}
             />
           ))}
         </ul>
@@ -98,8 +114,12 @@ export default function TodoList({
                 key={todo.id}
                 todo={todo}
                 date={date}
+                editing={editingId === todo.id}
                 onToggle={onToggle}
+                onEdit={onEdit}
                 onDelete={onDelete}
+                onStartEdit={() => setEditingId(todo.id)}
+                onCancelEdit={() => setEditingId(null)}
               />
             ))}
           </ul>
@@ -114,13 +134,50 @@ export default function TodoList({
 interface TodoRowProps {
   todo: TodoItem
   date: string
+  editing: boolean
   onToggle: (date: string, id: string) => void
+  onEdit: (date: string, id: string, text: string) => void
   onDelete: (date: string, id: string) => void
+  onStartEdit: () => void
+  onCancelEdit: () => void
 }
 
-function TodoRow({ todo, date, onToggle, onDelete }: TodoRowProps) {
+function TodoRow({
+  todo,
+  date,
+  editing,
+  onToggle,
+  onEdit,
+  onDelete,
+  onStartEdit,
+  onCancelEdit,
+}: TodoRowProps) {
+  const [editText, setEditText] = useState(todo.text)
+  const editRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (editing) {
+      setEditText(todo.text)
+      // 等 DOM 更新后聚焦
+      requestAnimationFrame(() => editRef.current?.focus())
+    }
+  }, [editing, todo.text])
+
+  const handleSave = () => {
+    const trimmed = editText.trim()
+    if (trimmed && trimmed !== todo.text) {
+      onEdit(date, todo.id, trimmed)
+    }
+    onCancelEdit()
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') handleSave()
+    if (e.key === 'Escape') onCancelEdit()
+  }
+
   return (
-    <li className={`todo-item ${todo.completed ? 'is-completed' : ''}`}>
+    <li className={`todo-item ${todo.completed ? 'is-completed' : ''} ${editing ? 'is-editing' : ''}`}>
       {/* 勾选框 */}
       <button
         className={`check-circle ${todo.completed ? 'checked' : ''}`}
@@ -140,8 +197,47 @@ function TodoRow({ todo, date, onToggle, onDelete }: TodoRowProps) {
         )}
       </button>
 
-      {/* 文字 */}
-      <span className="todo-text">{todo.text}</span>
+      {/* 文字 / 编辑框 */}
+      {editing ? (
+        <input
+          ref={editRef}
+          className="edit-input"
+          type="text"
+          value={editText}
+          onChange={(e) => setEditText(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onBlur={handleSave}
+        />
+      ) : (
+        <span className="todo-text">{todo.text}</span>
+      )}
+
+      {/* 编辑按钮 */}
+      {!editing && (
+        <button
+          className="edit-btn"
+          onClick={onStartEdit}
+          aria-label="编辑"
+          title="编辑"
+        >
+          <svg viewBox="0 0 24 24" fill="none" className="edit-icon">
+            <path
+              d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      )}
 
       {/* 删除 */}
       <button

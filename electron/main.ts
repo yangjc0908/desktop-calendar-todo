@@ -102,13 +102,22 @@ function buildMenu(): Menu {
     {
       label: '编辑',
       submenu: [
-        { label: '撤销', role: 'undo' },
-        { label: '重做', role: 'redo' },
+        {
+          label: '背景透明度',
+          submenu: [
+            { label: '100%', click: () => mainWindow?.setOpacity(1.0) },
+            { label: '90%',  click: () => mainWindow?.setOpacity(0.9) },
+            { label: '80%',  click: () => mainWindow?.setOpacity(0.8) },
+            { label: '70%',  click: () => mainWindow?.setOpacity(0.7) },
+            { label: '60%',  click: () => mainWindow?.setOpacity(0.6) },
+            { label: '50%',  click: () => mainWindow?.setOpacity(0.5) },
+          ],
+        },
         { type: 'separator' },
-        { label: '剪切', role: 'cut' },
-        { label: '复制', role: 'copy' },
-        { label: '粘贴', role: 'paste' },
-        { label: '全选', role: 'selectAll' },
+        {
+          label: '编辑待办事项',
+          click: () => mainWindow?.webContents.send('menu-edit-todo'),
+        },
       ],
     },
     {
@@ -116,7 +125,6 @@ function buildMenu(): Menu {
       submenu: [
         { label: '重新加载', role: 'reload' },
         { label: '强制刷新', role: 'forceReload' },
-        { label: '开发者工具', role: 'toggleDevTools' },
         { type: 'separator' },
         { label: '放大', role: 'zoomIn' },
         { label: '缩小', role: 'zoomOut' },

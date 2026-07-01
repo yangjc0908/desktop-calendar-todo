@@ -18,6 +18,7 @@ export default function App() {
   const [selectedDate, setSelectedDate] = useState<string>(getTodayStr)
   const [todos, setTodos] = useState<TodoStore>({})
   const [loading, setLoading] = useState(true)
+  const [editHint, setEditHint] = useState(false)
 
   // 启动时从本地文件加载数据
   useEffect(() => {
@@ -26,6 +27,14 @@ export default function App() {
       .then((data) => setTodos(data || {}))
       .catch((err) => console.error('加载待办失败:', err))
       .finally(() => setLoading(false))
+  }, [])
+
+  // 监听菜单「编辑待办事项」信号
+  useEffect(() => {
+    window.electronAPI.onMenuEdit(() => {
+      setEditHint(true)
+      setTimeout(() => setEditHint(false), 3000)
+    })
   }, [])
 
   // 更新 todos 并持久化到文件
@@ -57,6 +66,22 @@ export default function App() {
       if (!list) return
       newTodos[date] = list.map((t) =>
         t.id === id ? { ...t, completed: !t.completed } : t,
+      )
+      persistTodos(newTodos)
+    },
+    [todos, persistTodos],
+  )
+
+  // 编辑待办文字
+  const editTodo = useCallback(
+    (date: string, id: string, text: string) => {
+      const trimmed = text.trim()
+      if (!trimmed) return
+      const newTodos = { ...todos }
+      const list = newTodos[date]
+      if (!list) return
+      newTodos[date] = list.map((t) =>
+        t.id === id ? { ...t, text: trimmed } : t,
       )
       persistTodos(newTodos)
     },
@@ -100,7 +125,9 @@ export default function App() {
         todos={todos[selectedDate] || []}
         onAdd={addTodo}
         onToggle={toggleTodo}
+        onEdit={editTodo}
         onDelete={deleteTodo}
+        editHint={editHint}
       />
     </div>
   )

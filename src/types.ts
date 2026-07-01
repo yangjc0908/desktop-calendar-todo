@@ -14,6 +14,7 @@ export interface TodoStore {
 export interface ElectronAPI {
   loadTodos: () => Promise<TodoStore>
   saveTodos: (data: TodoStore) => Promise<boolean>
+  onMenuEdit: (callback: () => void) => void
 }
 
 // ── 扩展 Window 类型声明 ───────────────────────────────────

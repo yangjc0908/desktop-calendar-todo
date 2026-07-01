@@ -1,6 +1,6 @@
 {
   "name": "desktop-calendar-todo",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "桌面日历待办软件 - 月历视图 + 每日待办管理",
   "main": "dist-electron/main.js",
   "scripts": {

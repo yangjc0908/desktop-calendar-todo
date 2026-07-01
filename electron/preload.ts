@@ -12,4 +12,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   /** 保存所有待办数据 */
   saveTodos: (data: Record<string, unknown>): Promise<boolean> =>
     ipcRenderer.invoke('save-todos', data),
+
+  /** 监听菜单「编辑待办事项」 */
+  onMenuEdit: (callback: () => void): void => {
+    ipcRenderer.on('menu-edit-todo', () => callback())
+  },
 })
