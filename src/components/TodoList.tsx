@@ -1,5 +1,7 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import type { TodoItem } from '../types'
+import { getTodayEvent } from '../utils/history'
+import { gregorianToLunar, getLunarFullText } from '../utils/lunar'
 import './TodoList.css'
 
 interface TodoListProps {
@@ -34,6 +36,22 @@ export default function TodoList({
   const pending = todos.filter((t) => !t.completed)
   const completed = todos.filter((t) => t.completed)
 
+  // 当日无待办时，获取历史上今天事件
+  const todayEvent = useMemo(() => {
+    if (pending.length === 0 && completed.length === 0) {
+      return getTodayEvent(date)
+    }
+    return null
+  }, [date, pending.length, completed.length])
+
+  // 计算选中日期的农历
+  const lunarText = useMemo(() => {
+    const [y, m, d] = date.split('-')
+    const parsed = new Date(parseInt(y, 10), parseInt(m, 10) - 1, parseInt(d, 10))
+    const lunar = gregorianToLunar(parsed)
+    return lunar ? getLunarFullText(lunar) : ''
+  }, [date])
+
   const handleAdd = () => {
     const text = input.trim()
     if (!text) return
@@ -51,7 +69,10 @@ export default function TodoList({
   return (
     <div className="todo-card">
       {/* 日期标题 */}
-      <h2 className="todo-date-heading">{formatDate(date)}</h2>
+      <h2 className="todo-date-heading">
+        {formatDate(date)}
+        {lunarText && <span className="todo-date-lunar">（{lunarText}）</span>}
+      </h2>
 
       {/* 输入行 */}
       <div className="todo-input-row">
@@ -76,12 +97,23 @@ export default function TodoList({
         </div>
       )}
 
-      {/* 空状态 */}
+      {/* 空状态 / 历史上的今天 */}
       {pending.length === 0 && completed.length === 0 && (
         <div className="empty-state">
-          <span className="empty-icon">📋</span>
-          <span>暂无待办事项</span>
-          <span className="empty-sub">输入内容后按回车或点击 ＋ 添加</span>
+          {todayEvent ? (
+            <>
+              <span className="empty-icon">📜</span>
+              <span className="history-label">历史上的今天</span>
+              <span className="history-event">{todayEvent}</span>
+              <span className="empty-sub">输入内容后按回车或点击 ＋ 添加待办</span>
+            </>
+          ) : (
+            <>
+              <span className="empty-icon">📋</span>
+              <span>暂无待办事项</span>
+              <span className="empty-sub">输入内容后按回车或点击 ＋ 添加</span>
+            </>
+          )}
         </div>
       )}
 

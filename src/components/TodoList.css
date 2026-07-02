@@ -21,6 +21,12 @@
   color: var(--color-text);
 }
 
+.todo-date-lunar {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
 /* ── 输入行 ───────────────────────────────────────────── */
 .todo-input-row {
   display: flex;
@@ -92,6 +98,24 @@
 .empty-sub {
   font-size: 13px;
   color: var(--color-text-muted);
+  margin-top: 12px;
+}
+
+/* ── 历史上的今天 ─────────────────────────────────────── */
+.history-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.history-event {
+  font-size: 14px;
+  color: var(--color-text);
+  text-align: center;
+  line-height: 1.7;
+  max-width: 90%;
+  word-break: break-word;
 }
 
 /* ── 待办列表 ─────────────────────────────────────────── */

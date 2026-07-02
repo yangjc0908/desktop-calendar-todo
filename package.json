@@ -1,14 +1,66 @@
 {
   "name": "desktop-calendar-todo",
-  "version": "2.0.0",
-  "description": "桌面日历待办软件 - 月历视图 + 每日待办管理",
+  "version": "3.0.0",
+  "description": "桌面日历待办软件 v3 - 月历视图 + 农历显示 + 每日待办管理 + 历史上的今天",
+  "author": "有风来兮 <yangjc0908@gmail.com>",
   "main": "dist-electron/main.js",
   "scripts": {
     "start": "vite",
     "dev": "vite",
     "build": "tsc && vite build",
-    "pack": "tsc && vite build && electron-packager . \"桌面日历待办\" --platform=win32 --arch=x64 --out=release --overwrite --icon=none",
+    "pack:win": "tsc && vite build && electron-builder --win --x64",
+    "pack:linux": "tsc && vite build && electron-builder --linux --x64",
+    "pack:all": "tsc && vite build && electron-builder --win --linux --x64",
     "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.yangjc.desktop-calendar-todo",
+    "productName": "桌面日历待办",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "dist-electron/main.js"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "unicode": true,
+      "shortcutName": "桌面日历待办"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Office",
+      "icon": null
+    }
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -19,6 +71,7 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
     "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
     "electron-packager": "^17.1.2",
     "typescript": "^5.5.4",
     "vite": "^5.4.0",

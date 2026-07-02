@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import type { TodoStore } from '../types'
+import { gregorianToLunar, getLunarDisplayText } from '../utils/lunar'
 import './Calendar.css'
 
 interface CalendarProps {
@@ -131,6 +132,9 @@ export default function Calendar({
             .filter(Boolean)
             .join(' ')
 
+          const lunar = gregorianToLunar(parsed)
+          const lunarText = lunar ? getLunarDisplayText(lunar) : ''
+
           return (
             <button
               key={date}
@@ -138,6 +142,7 @@ export default function Calendar({
               onClick={() => onSelectDate(date)}
             >
               <span className="day-num">{dayNum}</span>
+              {lunarText && <span className="day-lunar">{lunarText}</span>}
               {marked && <span className="day-dot" />}
             </button>
           )
